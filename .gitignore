@@ -51,3 +51,6 @@ Desktop.ini
 
 # Supabase local
 .supabase/
+
+# Database locale sviluppo (account registrati senza Supabase)
+.gesta/

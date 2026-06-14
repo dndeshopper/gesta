@@ -1,8 +1,78 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
 
 @custom-variant dark (&:is(.dark *));
 
+/* ─────────────────────────────────────────────────────────────
+   White Diamond · Luxury Black & Gold Design System
+   ───────────────────────────────────────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+
+:root {
+  /* COLORS — Background */
+  --luxury-bg-primary: #050505;
+  --luxury-bg-secondary: #0a0a0a;
+  --luxury-bg-tertiary: #111111;
+
+  /* COLORS — Gold */
+  --gold-primary: #c89b3c;
+  --gold-classic: #d4af37;
+  --gold-light: #f4d03f;
+
+  /* COLORS — Text */
+  --luxury-text-white: #f5f5f5;
+  --luxury-text-muted: rgba(245, 245, 245, 0.55);
+
+  /* TYPOGRAPHY */
+  --font-luxury-serif: "Playfair Display", Georgia, serif;
+  --font-luxury-sans: "Outfit", system-ui, sans-serif;
+
+  /* SPACING */
+  --luxury-space-8: 8px;
+  --luxury-space-16: 16px;
+  --luxury-space-24: 24px;
+  --luxury-space-32: 32px;
+  --luxury-space-48: 48px;
+  --luxury-space-64: 64px;
+  --luxury-space-96: 96px;
+
+  /* BORDERS */
+  --border-gold: 1px solid var(--gold-classic);
+  --border-gold-primary: 1px solid var(--gold-primary);
+  --border-gold-light: 1px solid var(--gold-light);
+  --border-gold-subtle: 1px solid rgba(212, 175, 55, 0.28);
+
+  /* SHADOWS — Luxury Glow Gold */
+  --shadow-luxury-glow: 0 0 40px rgba(212, 175, 55, 0.35),
+    0 0 80px rgba(200, 155, 60, 0.15);
+  --shadow-luxury-glow-sm: 0 0 20px rgba(212, 175, 55, 0.25);
+  --shadow-luxury-glow-lg: 0 0 60px rgba(212, 175, 55, 0.45),
+    0 0 120px rgba(200, 155, 60, 0.2);
+  --shadow-luxury-glow-text: 0 0 12px rgba(212, 175, 55, 0.85);
+  --radius: 0.625rem;
+  --background: 240 6% 8%;
+  --foreground: 0 0% 98%;
+  --card: 220 5% 12%;
+  --card-foreground: 0 0% 98%;
+  --popover: 220 5% 12%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 180 51% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 5% 18%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 220 5% 18%;
+  --muted-foreground: 0 0% 55%;
+  --accent: 166 68% 48%;
+  --accent-foreground: 240 6% 8%;
+  --destructive: 0 84% 60%;
+  --border: 220 5% 20%;
+  --input: 220 5% 20%;
+  --ring: 180 51% 40%;
+}
+
 @theme inline {
+  /* GESTA shadcn tokens */
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-card: hsl(var(--card));
@@ -27,29 +97,40 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-}
 
-:root {
-  --radius: 0.625rem;
-  /* GESTA brand — from gestaclienti.wixsite.com/gesta */
-  --background: 240 6% 8%;
-  --foreground: 0 0% 98%;
-  --card: 220 5% 12%;
-  --card-foreground: 0 0% 98%;
-  --popover: 220 5% 12%;
-  --popover-foreground: 0 0% 98%;
-  --primary: 180 51% 40%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 220 5% 18%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 220 5% 18%;
-  --muted-foreground: 0 0% 55%;
-  --accent: 166 68% 48%;
-  --accent-foreground: 240 6% 8%;
-  --destructive: 0 84% 60%;
-  --border: 220 5% 20%;
-  --input: 220 5% 20%;
-  --ring: 180 51% 40%;
+  /* Luxury — Background */
+  --color-luxury-bg-primary: var(--luxury-bg-primary);
+  --color-luxury-bg-secondary: var(--luxury-bg-secondary);
+  --color-luxury-bg-tertiary: var(--luxury-bg-tertiary);
+
+  /* Luxury — Gold */
+  --color-gold: var(--gold-classic);
+  --color-gold-primary: var(--gold-primary);
+  --color-gold-classic: var(--gold-classic);
+  --color-gold-light: var(--gold-light);
+
+  /* Luxury — Text */
+  --color-luxury-white: var(--luxury-text-white);
+  --color-luxury-muted: var(--luxury-text-muted);
+
+  /* Luxury — Typography */
+  --font-luxury-serif: var(--font-luxury-serif);
+  --font-luxury-sans: var(--font-luxury-sans);
+
+  /* Luxury — Spacing scale */
+  --spacing-luxury-8: var(--luxury-space-8);
+  --spacing-luxury-16: var(--luxury-space-16);
+  --spacing-luxury-24: var(--luxury-space-24);
+  --spacing-luxury-32: var(--luxury-space-32);
+  --spacing-luxury-48: var(--luxury-space-48);
+  --spacing-luxury-64: var(--luxury-space-64);
+  --spacing-luxury-96: var(--luxury-space-96);
+
+  /* Luxury — Shadows */
+  --shadow-luxury-glow: var(--shadow-luxury-glow);
+  --shadow-luxury-glow-sm: var(--shadow-luxury-glow-sm);
+  --shadow-luxury-glow-lg: var(--shadow-luxury-glow-lg);
+  --shadow-luxury-glow-text: var(--shadow-luxury-glow-text);
 }
 
 @layer base {
@@ -64,6 +145,93 @@
   }
 }
 
+/* ── Luxury scope (White Diamond templates) ── */
+@layer components {
+  .luxury-root {
+    background-color: var(--luxury-bg-primary);
+    color: var(--luxury-text-white);
+    font-family: var(--font-luxury-sans);
+  }
+
+  .luxury-heading {
+    font-family: var(--font-luxury-serif);
+    color: var(--luxury-text-white);
+  }
+
+  .luxury-body {
+    font-family: var(--font-luxury-sans);
+    color: var(--luxury-text-muted);
+  }
+
+  .luxury-gold-text {
+    color: var(--gold-classic);
+  }
+
+  .luxury-gold-text-primary {
+    color: var(--gold-primary);
+  }
+
+  .luxury-gold-text-light {
+    color: var(--gold-light);
+  }
+
+  .luxury-border-gold {
+    border: var(--border-gold);
+  }
+
+  .luxury-border-gold-subtle {
+    border: var(--border-gold-subtle);
+  }
+
+  .luxury-shadow-glow {
+    box-shadow: var(--shadow-luxury-glow);
+  }
+
+  .luxury-shadow-glow-text {
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.85));
+  }
+
+  .luxury-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--luxury-space-16);
+    padding: var(--luxury-space-16) var(--luxury-space-32);
+    border: var(--border-gold);
+    color: var(--gold-classic);
+    font-family: var(--font-luxury-sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .luxury-btn-outline:hover {
+    background-color: rgba(200, 155, 60, 0.08);
+    box-shadow: var(--shadow-luxury-glow-sm);
+  }
+
+  .luxury-section-label {
+    font-family: var(--font-luxury-sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-classic);
+  }
+
+  .luxury-glass {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.01) 100%
+    );
+    border: var(--border-gold-subtle);
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* GESTA marketing utilities */
 .gesta-gradient {
   background: linear-gradient(
     135deg,

@@ -1,11 +1,49 @@
 export type Plan = "starter" | "business" | "growth";
 
-export type Client = {
+export type DomainStatus = "not_connected" | "pending" | "connected";
+
+export type UserSession = {
   id: string;
-  companyName: string;
+  nome: string;
+  cognome: string;
   email: string;
-  plan: Plan;
+  codiceCliente: string;
+  pianoAttivo: Plan;
   isAdmin: boolean;
+  azienda: {
+    id: string;
+    nomeAttivita: string;
+    categoria: string | null;
+    telefono: string | null;
+    email: string | null;
+    indirizzo: string | null;
+    customDomain: string | null;
+    domainStatus: DomainStatus;
+    websiteUrl: string | null;
+  };
+};
+
+export type DashboardStats = {
+  leads: number;
+  appointments: number;
+  aiConversations: number;
+  automationsActive: number;
+  aiUsagePercent: number;
+};
+
+export type SubscriptionInfo = {
+  piano: string;
+  prezzoMensile: number;
+  statoPagamento: string;
+  prossimoRinnovo: string | null;
+};
+
+export type Invoice = {
+  id: string;
+  numero: string;
+  importo: number;
+  stato: string;
+  dataFattura: string;
 };
 
 export type ModuleRecord = {
@@ -18,16 +56,6 @@ export type ModuleRecord = {
   active: boolean;
 };
 
-export type CustomModule = {
-  id: string;
-  clientId: string;
-  name: string;
-  slug: string;
-  description: string | null;
-  componentPath: string;
-};
-
-/** A resolved navigation entry derived from enabled modules. */
 export type ClientModuleEntry = {
   slug: string;
   name: string;

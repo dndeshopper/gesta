@@ -10,21 +10,18 @@ const reviews: Testimonial[] = [
       "GESTA ha messo online il mio locale in pochi giorni. Sito chiaro, prenotazioni automatiche e più clienti ogni settimana. Consigliatissimi.",
     name: "Simone V.",
     designation: "Barbiere — Forlì",
-    src: "https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?q=80&w=1368&auto=format&fit=crop",
   },
   {
     quote:
       "Professionalità e chiarezza sui costi. Automazioni utili e assistenza rapida su WhatsApp. Finalmente il digitale funziona per la mia attività.",
     name: "Laura R.",
     designation: "Centro estetico — Cesena",
-    src: "https://images.unsplash.com/photo-1628749528992-f5702133b686?q=80&w=1368&auto=format&fit=crop",
   },
   {
     quote:
       "Più richieste qualificate dal sito senza perdere tempo sulle stesse domande. Un partner affidabile per chi vuole crescere sul territorio.",
     name: "Andrea P.",
     designation: "Studio professionale — Ravenna",
-    src: "https://images.unsplash.com/photo-1524267213992-b76e8577d046?q=80&w=1368&auto=format&fit=crop",
   },
 ];
 

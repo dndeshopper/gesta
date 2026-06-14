@@ -115,11 +115,16 @@ export function ContactSection() {
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-2">
                         <Label htmlFor="phone">Telefono</Label>
-                        <Input id="phone" name="phone" />
+                        <Input id="phone" name="phone" required />
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="service">Servizio</Label>
-                        <Input id="service" name="service" placeholder="Es. Sito + AI" />
+                        <Input
+                          id="service"
+                          name="service"
+                          placeholder="Es. Sito + AI"
+                          required
+                        />
                       </div>
                     </div>
                     <div className="space-y-2">

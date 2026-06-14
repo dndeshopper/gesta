@@ -131,34 +131,6 @@ insert into public.modules (slug, name, description, icon, category) values
   ('booking',      'Booking',      'Calendario e prenotazioni appuntamenti.',     'CalendarDays',   'operations'),
   ('ai-assistant', 'AI Assistant', 'Assistente AI con knowledge base cliente.',   'Bot',            'ai'),
   ('reviews',      'Reviews',      'Raccolta e gestione recensioni.',             'Star',           'marketing'),
-  ('whatsapp',     'WhatsApp',     'Conversazioni e automazioni WhatsApp.',       'MessageCircle',  'communication')
+  ('whatsapp',     'WhatsApp',     'Conversazioni e automazioni WhatsApp.',       'MessageCircle',  'communication'),
+  ('website',      'Il mio sito',  'Anteprima e gestione del tuo sito web GESTA.', 'Globe',          'content')
 on conflict (slug) do nothing;
-
--- Demo clients
-insert into public.clients (company_name, email, plan, is_admin) values
-  ('Barbiere Forlì',  'clientea@gesta.app', 'business', true),
-  ('Studio Dentista', 'clientb@gesta.app',  'growth',   false)
-on conflict (email) do nothing;
-
--- Client A → CRM, Booking, AI Assistant
-insert into public.client_modules (client_id, module_id, enabled)
-select c.id, m.id, true
-from public.clients c
-join public.modules m on m.slug in ('crm', 'booking', 'ai-assistant')
-where c.email = 'clientea@gesta.app'
-on conflict (client_id, module_id) do nothing;
-
--- Client B → CRM, Booking, Reviews, WhatsApp
-insert into public.client_modules (client_id, module_id, enabled)
-select c.id, m.id, true
-from public.clients c
-join public.modules m on m.slug in ('crm', 'booking', 'reviews', 'whatsapp')
-where c.email = 'clientb@gesta.app'
-on conflict (client_id, module_id) do nothing;
-
--- Client B → custom module "Dentista"
-insert into public.custom_modules (client_id, name, slug, description, component_path)
-select c.id, 'Custom Dentista', 'custom-dentista', 'Modulo su misura per lo studio dentistico.', 'custom'
-from public.clients c
-where c.email = 'clientb@gesta.app'
-on conflict (client_id, slug) do nothing;

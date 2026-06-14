@@ -1,40 +1,61 @@
 import "server-only";
-import { cookies } from "next/headers";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { demoStore } from "@/lib/data/demo";
-import type { Client, Plan } from "@/lib/data/types";
+import {
+  getImpersonateUserId,
+  getSession,
+  type SessionPayload,
+} from "@/lib/auth/session";
+import { assertAdminSession } from "@/lib/auth/rbac";
+import { getUserById } from "@/lib/data/users";
+import type { UserSession } from "@/lib/data/types";
 
-export const DEMO_CLIENT_COOKIE = "gesta_demo_client";
+export async function getSessionPayload(): Promise<SessionPayload | null> {
+  return getSession();
+}
 
-/** Resolve the authenticated client (or the selected demo client). */
-export async function getCurrentClient(): Promise<Client | null> {
-  if (!isSupabaseConfigured) {
-    const store = await cookies();
-    const id = store.get(DEMO_CLIENT_COOKIE)?.value ?? "client-a";
-    return (
-      demoStore.clients.find((c) => c.id === id) ?? demoStore.clients[0] ?? null
-    );
+export async function getAdminUser(): Promise<UserSession | null> {
+  const session = await getSession();
+  if (!session || session.role !== "admin") return null;
+  const user = await getUserById(session.userId);
+  if (!user?.isAdmin) return null;
+  return user;
+}
+
+export async function requireAdmin(): Promise<UserSession> {
+  const session = await getSession();
+  assertAdminSession(session);
+  const user = await getUserById(session!.userId);
+  if (!user?.isAdmin) {
+    throw new Error("Accesso riservato agli amministratori");
+  }
+  return user;
+}
+
+export async function isImpersonating(): Promise<boolean> {
+  const session = await getSession();
+  if (session?.role !== "admin") return false;
+  return Boolean(await getImpersonateUserId());
+}
+
+/** Utente effettivo nella dashboard cliente (cliente o impersonificato). */
+export async function getCurrentUser(): Promise<UserSession | null> {
+  const session = await getSession();
+  if (!session) return null;
+
+  if (session.role === "admin") {
+    const impersonateId = await getImpersonateUserId();
+    if (impersonateId) {
+      return getUserById(impersonateId);
+    }
+    return null;
   }
 
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
+  return getUserById(session.userId);
+}
 
-  const { data } = await supabase
-    .from("clients")
-    .select("*")
-    .eq("auth_user_id", user.id)
-    .single();
-
-  if (!data) return null;
-  return {
-    id: data.id,
-    companyName: data.company_name,
-    email: data.email,
-    plan: (data.plan as Plan) ?? "starter",
-    isAdmin: data.is_admin,
-  };
+export async function requireUser(): Promise<UserSession> {
+  const user = await getCurrentUser();
+  if (!user) {
+    throw new Error("Non autenticato");
+  }
+  return user;
 }

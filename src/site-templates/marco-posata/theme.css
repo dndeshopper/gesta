@@ -1,0 +1,303 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+
+:root {
+  --mp-bg: #030303;
+  --mp-surface: #0a0a0a;
+  --mp-gold: #c9a86a;
+  --mp-gold-soft: rgba(201, 168, 106, 0.12);
+  --mp-gold-glow: rgba(201, 168, 106, 0.25);
+  --mp-text: #f5f0ea;
+  --mp-muted: rgba(245, 240, 234, 0.55);
+}
+
+.mp-root {
+  font-family: "Outfit", system-ui, sans-serif;
+  background: var(--mp-bg);
+  color: var(--mp-text);
+}
+
+.mp-display {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+}
+
+.mp-hero-gold {
+  color: #d4af37;
+}
+
+.mp-hero-nav {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color 0.2s ease;
+}
+
+.mp-hero-nav:hover,
+.mp-hero-nav--active {
+  color: #d4af37;
+}
+
+.mp-hero-nav--active {
+  position: relative;
+}
+
+.mp-hero-nav--active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: #d4af37;
+}
+
+.mp-hero-brand-line {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.85) 20%,
+    rgba(212, 175, 55, 0.85) 80%,
+    transparent
+  );
+}
+
+.mp-hero-diamond-glow {
+  filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.85));
+}
+
+.mp-hero-stat-divider {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(212, 175, 55, 0.35);
+}
+
+.mp-gold-glow {
+  box-shadow: 0 0 80px var(--mp-gold-glow);
+}
+
+.mp-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  border: 1px solid rgba(201, 168, 106, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.mp-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid var(--mp-gold);
+  padding: 0.9rem 1.75rem;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mp-gold);
+  transition: all 0.25s ease;
+}
+
+.mp-btn-gold:hover {
+  background: var(--mp-gold-soft);
+  box-shadow: 0 0 30px var(--mp-gold-glow);
+}
+
+.mp-btn-gold-solid {
+  background: var(--mp-gold);
+  color: #030303;
+  border-color: var(--mp-gold);
+}
+
+.mp-btn-gold-solid:hover {
+  background: #d4b87a;
+  box-shadow: 0 0 40px var(--mp-gold-glow);
+}
+
+.mp-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--mp-gold);
+}
+
+.mp-form-dark input,
+.mp-form-dark textarea,
+.mp-form-dark select {
+  background: #0d0d0d !important;
+  border-color: rgba(201, 168, 106, 0.25) !important;
+  color: var(--mp-text) !important;
+  border-radius: 0 !important;
+}
+
+.mp-form-dark label {
+  color: var(--mp-muted) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+.mp-form-dark button[type="submit"] {
+  background: var(--mp-gold) !important;
+  color: #030303 !important;
+  border: none !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+}
+
+@keyframes mp-chat-vibrate {
+  0%,
+  88%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  90% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+  92% {
+    transform: translate3d(2px, -1px, 0);
+  }
+  94% {
+    transform: translate3d(-2px, -1px, 0);
+  }
+  96% {
+    transform: translate3d(2px, 1px, 0);
+  }
+}
+
+.mp-chat-vibrate {
+  animation: mp-chat-vibrate 3.5s ease-in-out infinite;
+}
+
+.mp-chat-vibrate:hover {
+  animation-play-state: paused;
+}
+
+.mp-chat-fab {
+  border: 1px solid #c9a86a;
+  background-color: #c9a86a;
+  color: #030303;
+  box-shadow: 0 0 28px rgba(201, 168, 106, 0.45);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mp-chat-fab:hover {
+  background-color: #d4b87a;
+  color: #030303;
+  box-shadow: 0 0 36px rgba(201, 168, 106, 0.55);
+}
+
+.mp-chat-fab svg {
+  color: #030303;
+}
+
+/* Assistente AI — solo token --mp-* */
+.mp-chat-shell {
+  background: var(--mp-bg);
+  border: 1px solid rgba(201, 168, 106, 0.18);
+  font-family: "Outfit", system-ui, sans-serif;
+  color: var(--mp-text);
+}
+
+.mp-chat-header {
+  border-bottom: 1px solid rgba(201, 168, 106, 0.15);
+  background: var(--mp-surface);
+}
+
+.mp-chat-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(201, 168, 106, 0.35);
+  background: var(--mp-gold-soft);
+  color: var(--mp-gold);
+}
+
+.mp-chat-online-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4a9d6f;
+  border: 1.5px solid var(--mp-surface);
+  animation: mp-online-pulse 2s ease-in-out infinite;
+}
+
+@keyframes mp-online-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 157, 111, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(74, 157, 111, 0);
+  }
+}
+
+.mp-chat-bubble-assistant {
+  background: var(--mp-surface);
+  border: 1px solid rgba(201, 168, 106, 0.15);
+  color: var(--mp-text);
+}
+
+.mp-chat-bubble-user {
+  background: var(--mp-gold);
+  color: var(--mp-bg);
+}
+
+.mp-chat-quick-card {
+  background: var(--mp-surface);
+  border: 1px solid rgba(201, 168, 106, 0.15);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.mp-chat-quick-card:hover {
+  border-color: rgba(201, 168, 106, 0.35);
+  background: var(--mp-gold-soft);
+}
+
+.mp-chat-input-wrap {
+  border: 1px solid rgba(201, 168, 106, 0.25);
+  background: var(--mp-surface);
+}
+
+.mp-chat-input-wrap:focus-within {
+  border-color: rgba(201, 168, 106, 0.45);
+}
+
+.mp-chat-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: var(--mp-gold);
+  color: var(--mp-bg);
+  transition: background 0.2s ease;
+}
+
+.mp-chat-icon-btn:hover:not(:disabled) {
+  background: #d4b87a;
+}
+
+.mp-chat-icon-btn:disabled {
+  opacity: 0.4;
+}
+
+.mp-chat-error {
+  border: 1px solid rgba(201, 168, 106, 0.3);
+  background: var(--mp-gold-soft);
+  color: var(--mp-muted);
+}
+

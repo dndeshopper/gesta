@@ -52,6 +52,8 @@ async function sendViaSmtp(data: Required<ContactBody>) {
 }
 
 async function sendViaFormSubmit(data: Required<ContactBody>) {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
   const res = await fetch(
     `https://formsubmit.co/ajax/${encodeURIComponent(CONTACT_TO)}`,
     {
@@ -59,6 +61,8 @@ async function sendViaFormSubmit(data: Required<ContactBody>) {
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
+        Origin: siteUrl,
+        Referer: `${siteUrl}/`,
       },
       body: JSON.stringify({
         name: data.name,
@@ -73,9 +77,24 @@ async function sendViaFormSubmit(data: Required<ContactBody>) {
     }
   );
 
-  if (!res.ok) {
-    const detail = await res.text();
-    throw new Error(detail || "Invio non riuscito");
+  const raw = await res.text();
+  let payload: { success?: boolean | string; message?: string } = {};
+  try {
+    payload = JSON.parse(raw) as typeof payload;
+  } catch {
+    /* risposta non JSON */
+  }
+
+  const ok =
+    payload.success === true ||
+    payload.success === "true" ||
+    (res.ok && raw.includes('"success":true'));
+
+  if (!ok) {
+    const msg =
+      payload.message ??
+      (res.ok ? "Invio non confermato dal servizio email" : raw);
+    throw new Error(msg);
   }
 }
 
@@ -99,16 +118,28 @@ export async function POST(request: Request) {
     const data = { name, email, phone, service, notes };
 
     const sentSmtp = await sendViaSmtp(data);
-    if (!sentSmtp) {
-      await sendViaFormSubmit(data);
+    if (sentSmtp) {
+      console.info("[GESTA] Preventivo inviato via SMTP →", CONTACT_TO);
+      return NextResponse.json({ ok: true, via: "smtp" });
     }
 
-    return NextResponse.json({ ok: true });
+    await sendViaFormSubmit(data);
+    console.info("[GESTA] Preventivo inviato via FormSubmit →", CONTACT_TO);
+    return NextResponse.json({ ok: true, via: "formsubmit" });
   } catch (error) {
-    console.error("Contact form error:", error);
-    return NextResponse.json(
-      { error: "Impossibile inviare la richiesta. Riprova o scrivici su WhatsApp." },
-      { status: 500 }
-    );
+    const detail = error instanceof Error ? error.message : "";
+    console.error("Contact form error:", detail);
+
+    let userMessage =
+      "Impossibile inviare la richiesta. Riprova o scrivici su WhatsApp.";
+    if (detail.includes("Activation")) {
+      userMessage =
+        "Il modulo email deve essere attivato: controlla gestaclienti@gmail.com (link FormSubmit) oppure configura SMTP_PASS in .env.local.";
+    } else if (detail.includes("password authentication") || detail.includes("Invalid login")) {
+      userMessage =
+        "Configurazione email non valida: verifica SMTP_PASS (password per app Gmail) in .env.local.";
+    }
+
+    return NextResponse.json({ error: userMessage }, { status: 500 });
   }
 }

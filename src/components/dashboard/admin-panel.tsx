@@ -1,29 +1,24 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Check, Loader2, Plus, Puzzle } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import { resolveIcon } from "@/lib/icons";
 import { Panel } from "@/components/dashboard/panel";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  createCustomModuleAction,
-  toggleModuleAction,
-} from "@/app/dashboard/actions";
+import { adminToggleModuleAction } from "@/app/admin/actions";
 import { cn } from "@/lib/utils";
-import type { Client, ModuleRecord } from "@/lib/data/types";
+import type { AdminUserRow } from "@/lib/data/modules";
+import type { ModuleRecord } from "@/lib/data/types";
 
-type ClientState = {
-  client: Client;
+type UserState = {
+  user: AdminUserRow;
   enabledModuleIds: string[];
-  customModules: { name: string; slug: string }[];
 };
 
 export function AdminPanel({
-  clients,
+  users,
   modules,
 }: {
-  clients: ClientState[];
+  users: UserState[];
   modules: ModuleRecord[];
 }) {
   const [pending, startTransition] = useTransition();
@@ -32,34 +27,46 @@ export function AdminPanel({
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
-          Funzioni Personalizzate
-        </h1>
+        <h2 className="text-xl font-bold tracking-tight">
+          Assegna moduli ai clienti
+        </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Assegna, attiva o disattiva i moduli per ogni cliente e crea moduli su
-          misura.
+          Ogni cliente può avere solo i 4 moduli core. Attiva o disattiva per
+          account.
         </p>
       </div>
 
-      {clients.map(({ client, enabledModuleIds, customModules }) => {
+      {users.length === 0 && (
+        <Panel className="p-6 text-sm text-muted-foreground">
+          Nessun cliente registrato. Alla registrazione vengono attivati
+          automaticamente i 4 moduli core.
+        </Panel>
+      )}
+
+      {users.map(({ user, enabledModuleIds }) => {
         const enabled = new Set(enabledModuleIds);
         return (
-          <Panel key={client.id} className="p-6">
+          <Panel key={user.id} className="p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-semibold">{client.companyName}</h2>
-                <p className="text-xs text-muted-foreground">{client.email}</p>
+                <h2 className="font-semibold">{user.nomeAttivita}</h2>
+                <p className="text-xs text-muted-foreground">
+                  {user.nome} {user.cognome} · {user.email}
+                </p>
+                <p className="font-mono text-xs text-primary">
+                  {user.codiceCliente}
+                </p>
               </div>
               <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs capitalize">
-                Piano {client.plan}
+                Piano {user.pianoAttivo}
               </span>
             </div>
 
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {modules.map((m) => {
                 const Icon = resolveIcon(m.icon);
                 const isOn = enabled.has(m.id);
-                const key = `${client.id}:${m.id}`;
+                const key = `${user.id}:${m.id}`;
                 return (
                   <button
                     key={key}
@@ -68,7 +75,7 @@ export function AdminPanel({
                     onClick={() => {
                       setBusyKey(key);
                       startTransition(async () => {
-                        await toggleModuleAction(client.id, m.id, !isOn);
+                        await adminToggleModuleAction(user.id, m.id, !isOn);
                         setBusyKey(null);
                       });
                     }}
@@ -79,72 +86,17 @@ export function AdminPanel({
                         : "border-border/60 bg-background/40 hover:border-border"
                     )}
                   >
-                    <div
-                      className={cn(
-                        "flex size-9 shrink-0 items-center justify-center rounded-lg",
-                        isOn ? "bg-primary/20 text-primary" : "bg-secondary text-muted-foreground"
-                      )}
-                    >
-                      <Icon className="size-4" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{m.name}</p>
-                      <p className="truncate text-xs text-muted-foreground">
-                        {m.category}
-                      </p>
-                    </div>
-                    <span
-                      className={cn(
-                        "flex size-5 items-center justify-center rounded-full",
-                        isOn ? "bg-primary text-primary-foreground" : "border border-border"
-                      )}
-                    >
-                      {busyKey === key ? (
-                        <Loader2 className="size-3 animate-spin" />
-                      ) : isOn ? (
-                        <Check className="size-3" />
-                      ) : null}
-                    </span>
+                    <Icon className="size-5 shrink-0 text-primary" />
+                    <span className="flex-1 text-sm font-medium">{m.name}</span>
+                    {busyKey === key ? (
+                      <Loader2 className="size-4 animate-spin text-muted-foreground" />
+                    ) : isOn ? (
+                      <Check className="size-4 text-primary" />
+                    ) : null}
                   </button>
                 );
               })}
             </div>
-
-            {customModules.length > 0 && (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {customModules.map((c) => (
-                  <span
-                    key={c.slug}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-xs text-primary"
-                  >
-                    <Puzzle className="size-3" />
-                    {c.name}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            <form
-              action={createCustomModuleAction}
-              className="mt-5 flex flex-col gap-2 border-t border-border/50 pt-4 sm:flex-row"
-            >
-              <input type="hidden" name="clientId" value={client.id} />
-              <Input
-                name="name"
-                required
-                placeholder="Nome modulo personalizzato"
-                className="rounded-xl"
-              />
-              <Input
-                name="description"
-                placeholder="Descrizione (opzionale)"
-                className="rounded-xl"
-              />
-              <Button type="submit" className="shrink-0 rounded-xl">
-                <Plus className="size-4" />
-                Crea modulo
-              </Button>
-            </form>
           </Panel>
         );
       })}

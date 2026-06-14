@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Shield, X } from "lucide-react";
+import { CreditCard, LayoutDashboard, Shield, X } from "lucide-react";
 import { GestaLogo } from "@/components/logo";
 import { resolveIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,7 @@ type SidebarProps = {
   isAdmin: boolean;
   clientName: string;
   plan: string;
+  codiceCliente: string;
   open: boolean;
   onClose: () => void;
 };
@@ -22,6 +23,7 @@ export function DashboardSidebar({
   isAdmin,
   clientName,
   plan,
+  codiceCliente,
   open,
   onClose,
 }: SidebarProps) {
@@ -35,7 +37,12 @@ export function DashboardSidebar({
   const standard = entries.filter((e) => !e.isCustom);
   const custom = entries.filter((e) => e.isCustom);
 
-  const renderLink = (label: string, href: string, icon: React.ReactNode) => {
+  const renderLink = (
+    label: string,
+    href: string,
+    icon: React.ReactNode,
+    badge?: string
+  ) => {
     const active = isActive(href);
     return (
       <Link
@@ -51,6 +58,11 @@ export function DashboardSidebar({
       >
         {icon}
         <span className="truncate">{label}</span>
+        {badge && (
+          <span className="ml-auto shrink-0 rounded-md bg-primary/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary">
+            {badge}
+          </span>
+        )}
       </Link>
     );
   };
@@ -92,6 +104,11 @@ export function DashboardSidebar({
             "/dashboard",
             <LayoutDashboard className="size-[1.125rem] shrink-0" />
           )}
+          {renderLink(
+            "Abbonamento",
+            "/dashboard/abbonamento",
+            <CreditCard className="size-[1.125rem] shrink-0" />
+          )}
 
           {standard.length > 0 && (
             <p className="mt-4 px-3 text-[0.7rem] font-semibold uppercase tracking-wider text-muted-foreground/70">
@@ -103,7 +120,8 @@ export function DashboardSidebar({
             return renderLink(
               e.name,
               `/dashboard/${e.slug}`,
-              <Icon className="size-[1.125rem] shrink-0" />
+              <Icon className="size-[1.125rem] shrink-0" />,
+              e.slug === "opportunity-radar" ? "AI" : undefined
             );
           })}
 
@@ -127,8 +145,8 @@ export function DashboardSidebar({
                 Amministrazione
               </p>
               {renderLink(
-                "Funzioni Personalizzate",
-                "/dashboard/admin",
+                "Pannello Admin",
+                "/admin",
                 <Shield className="size-[1.125rem] shrink-0" />
               )}
             </>
@@ -137,7 +155,10 @@ export function DashboardSidebar({
 
         <div className="mt-auto rounded-xl border border-border/60 bg-secondary/30 p-4">
           <p className="truncate text-sm font-semibold">{clientName}</p>
-          <p className="mt-0.5 text-xs capitalize text-primary">Piano {plan}</p>
+          <p className="mt-0.5 font-mono text-xs text-muted-foreground">
+            {codiceCliente}
+          </p>
+          <p className="mt-1 text-xs capitalize text-primary">Piano {plan}</p>
         </div>
       </aside>
     </>
